@@ -192,7 +192,7 @@ if not OUTPUT.exists() or OUTPUT.stat().st_size < 100000:
 
 # Render a front-facing proof preview from the generated scene.
 scene = bpy.context.scene
-scene.render.engine = 'BLENDER_EEVEE_NEXT'
+scene.render.engine = 'BLENDER_EEVEE'
 scene.render.resolution_x = 720
 scene.render.resolution_y = 900
 scene.render.resolution_percentage = 100
