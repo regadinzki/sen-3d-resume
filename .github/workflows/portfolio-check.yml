@@ -28,7 +28,7 @@ jobs:
       - name: Verify Blender can import and export the character
         run: |
           blender --background --python ../scripts/blender_roundtrip.py
-      - name: Package Blender test output
+      - name: Build Rega 3D head and render preview\n        run: |\n          blender --background --python ../scripts/build_rega_head.py\n      - name: Package Rega 3D head and preview\n        uses: actions/upload-artifact@v4\n        with:\n          name: rega-3d-head-preview\n          path: |\n            web/public/models/me_rega_head.glb\n            web/public/models/rega_head_preview.png\n          if-no-files-found: error\n          retention-days: 7\n      - name: Package Blender test output
         uses: actions/upload-artifact@v4
         with:
           name: blender-model-test
