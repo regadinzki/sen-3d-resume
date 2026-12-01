@@ -1,0 +1,56 @@
+name: Portfolio build check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [rega-portfolio-customization]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+      - name: Verify Blender can import and export the character
+        run: |
+          blender --background --python ../scripts/blender_roundtrip.py
+      - name: Build Rega 3D head and render preview
+        run: |
+          blender --background --python ../scripts/build_rega_head.py
+      - name: Package Rega 3D head and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: rega-3d-head-preview
+          path: |
+            web/public/models/me_rega_head.glb
+            web/public/models/rega_head_preview.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Package Blender test output
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-model-test
+          path: web/public/models/me_blender_roundtrip.glb
+          if-no-files-found: error
+          retention-days: 3
+      - name: Package original 3D model for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: sen-model-glb
+          path: web/public/models/me.glb
+          if-no-files-found: error
+          retention-days: 3
