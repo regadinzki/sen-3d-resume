@@ -139,7 +139,8 @@ tex = nodes.new("ShaderNodeTexImage")
 tex.name = "Real portrait reference"
 tex.image = bpy.data.images.load(str(PHOTO.resolve()), check_existing=True)
 tex.interpolation = "Linear"
-links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])\nbsdf.inputs["Specular IOR Level"].default_value = 0.18
+links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+bsdf.inputs["Specular IOR Level"].default_value = 0.18
 face_obj.data.materials.append(face_mat)
 
 # Ears are individual rounded meshes, with shallow inner-ear relief.
