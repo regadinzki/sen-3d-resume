@@ -24,7 +24,7 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
       - name: Verify Blender can import and export the character
         run: |
           blender --background --python-expr "import bpy; bpy.ops.import_scene.gltf(filepath='public/models/me.glb'); print('IMPORTED_OBJECTS:', len(bpy.context.scene.objects)); bpy.ops.export_scene.gltf(filepath='public/models/me_blender_roundtrip.glb', export_format='GLB'); print('EXPORTED: public/models/me_blender_roundtrip.glb')"
