@@ -21,6 +21,20 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Verify Blender can import and export the character
+        run: |
+          blender --background --python-expr "import bpy; bpy.ops.import_scene.gltf(filepath='public/models/me.glb'); print('IMPORTED_OBJECTS:', len(bpy.context.scene.objects)); bpy.ops.export_scene.gltf(filepath='public/models/me_blender_roundtrip.glb', export_format='GLB'); print('EXPORTED: public/models/me_blender_roundtrip.glb')"
+      - name: Package Blender test output
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-model-test
+          path: web/public/models/me_blender_roundtrip.glb
+          if-no-files-found: error
+          retention-days: 3
       - name: Package original 3D model for inspection
         uses: actions/upload-artifact@v4
         with:
