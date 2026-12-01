@@ -65,10 +65,10 @@ for p in cranium.data.polygons: p.use_smooth = True
 
 # Curved facial surface with sculpted relief. UVs sample the real portrait crop;
 # nose bridge, nose tip, brow, cheek and mouth planes are actual mesh depth changes.
-nx, ny = 72, 84
+nx, ny = 96, 108
 verts, faces, uv_faces = [], [], []
-x0, x1 = -0.218, 0.218
-y0, y1 = 0.292, 0.785
+x0, x1 = -0.190, 0.190
+y0, y1 = 0.315, 0.785
 cx, cy, rx, ry, rz = 0.0, 0.555, 0.245, 0.305, 0.185
 
 def gauss(x, y, ax, ay, sx, sy):
@@ -77,32 +77,46 @@ def gauss(x, y, ax, ay, sx, sy):
 for j in range(ny + 1):
     t = j / ny
     y = y0 + (y1-y0)*t
+    # An oval, tapered jaw silhouette: narrower at chin, fuller at cheeks.
+    width = 0.190 * (0.76 + 0.24 * math.sin(math.pi * t))
     for i in range(nx + 1):
         u = i / nx
-        x = x0 + (x1-x0)*u
-        q = max(0.035, 1 - (x/rx)**2 - ((y-cy)/ry)**2)
+        xn = 2.0*u - 1.0
+        x = xn * width
+        q = max(0.025, 1 - (x/rx)**2 - ((y-cy)/ry)**2)
         z = 0.025 + rz*math.sqrt(q)
-        z += 0.043*gauss(x,y,0,0.475,0.035,0.085)
-        z += 0.065*gauss(x,y,0,0.448,0.048,0.045)
-        z += 0.016*gauss(x,y,-0.115,0.485,0.065,0.075)
-        z += 0.016*gauss(x,y, 0.115,0.485,0.065,0.075)
-        z += 0.012*gauss(x,y,-0.092,0.615,0.060,0.025)
-        z += 0.012*gauss(x,y, 0.092,0.615,0.060,0.025)
-        z += 0.010*gauss(x,y,0,0.365,0.060,0.025)
+        # Actual depth relief for brow, cheek, nose bridge/tip and chin.
+        z += 0.035*gauss(x,y,0,0.475,0.035,0.085)
+        z += 0.055*gauss(x,y,0,0.448,0.048,0.045)
+        z += 0.012*gauss(x,y,-0.105,0.485,0.065,0.075)
+        z += 0.012*gauss(x,y, 0.105,0.485,0.065,0.075)
+        z += 0.009*gauss(x,y,-0.082,0.615,0.060,0.025)
+        z += 0.009*gauss(x,y, 0.082,0.615,0.060,0.025)
+        z += 0.008*gauss(x,y,0,0.365,0.060,0.025)
         verts.append((x,y,z))
-        # Face crop: hairline/forehead to chin; image origin is top-left.
-        iu = 0.155 + 0.69*u
-        image_y = 0.245 + (1-t)*0.585
+        # UVs sample only the face area of the portrait, excluding the background.
+        iu = 0.145 + 0.71*u
+        image_y = 0.225 + (1-t)*0.605
         iv = 1.0 - image_y
         if i < nx and j < ny:
-            a = j*(nx+1)+i
-            b = a+1
-            c = a+(nx+1)+1
-            d = a+(nx+1)
-            faces.append((a,b,c,d))
-            uv_faces.append(((iu,iv),(0.155+0.69*((i+1)/nx),iv),
-                             (0.155+0.69*((i+1)/nx),1-(0.245+(1-(j+1)/ny)*0.585)),
-                             (iu,1-(0.245+(1-(j+1)/ny)*0.585))))
+            u2 = (i+1)/nx
+            t2 = (j+1)/ny
+            x2 = (2.0*u2-1.0) * (0.190 * (0.76 + 0.24*math.sin(math.pi*t2)))
+            y2 = y0 + (y1-y0)*t2
+            # Omit quads beyond the oval silhouette so the photo has no rectangular edge.
+            corners = [(x,y),(x2,y),(x2,y2),(x,y2)]
+            inside = all((px/(0.190*(0.76+0.24*math.sin(math.pi*((py-y0)/(y1-y0))))))**2
+                         + (((py-(y0+y1)/2)/((y1-y0)/2))**2) <= 1.04
+                         for px,py in corners)
+            if inside:
+                a = j*(nx+1)+i
+                b = a+1
+                cc = a+(nx+1)+1
+                d = a+(nx+1)
+                faces.append((a,b,cc,d))
+                iv2 = 1.0 - (0.225 + (1-t2)*0.605)
+                iu2 = 0.145 + 0.71*u2
+                uv_faces.append(((iu,iv),(iu2,iv),(iu2,iv2),(iu,iv2)))
 
 face_mesh = bpy.data.meshes.new("Rega_Face_Relief_Mesh")
 face_mesh.from_pydata(verts, [], faces)
@@ -125,7 +139,7 @@ tex = nodes.new("ShaderNodeTexImage")
 tex.name = "Real portrait reference"
 tex.image = bpy.data.images.load(str(PHOTO.resolve()), check_existing=True)
 tex.interpolation = "Linear"
-links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])\nbsdf.inputs["Specular IOR Level"].default_value = 0.18
 face_obj.data.materials.append(face_mat)
 
 # Ears are individual rounded meshes, with shallow inner-ear relief.
