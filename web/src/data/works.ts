@@ -43,9 +43,9 @@ const ARCHIVE_SECTIONS: WorkSection[] = [
     title: 'Branding & Identity',
     tagline: 'Selected visual identities',
     items: [
-      { name: 'TEMPTATION', meta: 'Branding · Logo · Brand Guide' },
-      { name: 'Straight Club — Fantasy Album', meta: 'Branding · Logo · Visual Identity' },
-      { name: 'H.Y.O.I.D — Era Bodoh Album', meta: 'Album Artwork · Visual Identity' },
+      { name: 'TEMPTATION', slug: 'temptation', meta: 'Branding · Logo · Brand Guide' },
+      { name: 'Straight Club — Fantasy Album', slug: 'straight-club-fantasy-album', meta: 'Branding · Logo · Visual Identity' },
+      { name: 'H.Y.O.I.D — Era Bodoh Album', slug: 'hyoid-era-bodoh', meta: 'Album Artwork · Visual Identity' },
     ],
   },
   {
@@ -54,9 +54,9 @@ const ARCHIVE_SECTIONS: WorkSection[] = [
     title: 'Campaign & Social',
     tagline: 'Digital-first visual communication',
     items: [
-      { name: 'Zozo Garden', meta: 'Social Media · Photo & Video' },
-      { name: 'Nuju Coffee', meta: 'Social Media · Photo & Video' },
-      { name: 'HIGHVOLSTAGE', meta: 'Event · Social Media · Merchandise' },
+      { name: 'Zozo Garden', slug: 'zozo-garden', meta: 'Social Media · Photo & Video' },
+      { name: 'Nuju Coffee', slug: 'nuju-coffee', meta: 'Social Media · Photo & Video' },
+      { name: 'HIGHVOLSTAGE', slug: 'highvolstage', meta: 'Event · Social Media · Merchandise' },
     ],
   },
   {
@@ -65,9 +65,9 @@ const ARCHIVE_SECTIONS: WorkSection[] = [
     title: 'Motion & Moving Image',
     tagline: 'Motion design · Video editing',
     items: [
-      { name: 'Artikata', meta: 'Motion · Videotron' },
-      { name: 'Samara', meta: 'Motion · Videotron' },
-      { name: 'Instruktur Senang', meta: 'Motion · Videotron' },
+      { name: 'Artikata', slug: 'artikata', meta: 'Motion · Videotron' },
+      { name: 'Samara', slug: 'samara', meta: 'Motion · Videotron' },
+      { name: 'Instruktur Senang', slug: 'instruktur-senang', meta: 'Motion · Videotron' },
     ],
     footer: 'Selected motion and video works from the archived portfolio',
   },
@@ -77,9 +77,9 @@ const ARCHIVE_SECTIONS: WorkSection[] = [
     title: 'Other Visual Works',
     tagline: 'Typography · Merchandise · Experiments',
     items: [
-      { name: 'Typography & Color Studies', meta: 'Personal exploration' },
-      { name: 'Merchandise & T-shirt', meta: 'Apparel · Graphic application' },
-      { name: 'Sticker & Visual Campaign', meta: 'Graphic design' },
+      { name: 'Typography & Color Studies', slug: 'typography-color-studies', meta: 'Personal exploration' },
+      { name: 'Merchandise & T-shirt', slug: 'merchandise-t-shirt', meta: 'Apparel · Graphic application' },
+      { name: 'Sticker & Visual Campaign', slug: 'sticker-visual-campaign', meta: 'Graphic design' },
     ],
   },
 ]
