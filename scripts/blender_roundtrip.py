@@ -1,8 +1,8 @@
 import bpy
 from pathlib import Path
 
-source = Path("web/public/models/me.glb")
-output = Path("web/public/models/me_blender_roundtrip.glb")
+source = Path("public/models/me.glb")
+output = Path("public/models/me_blender_roundtrip.glb")
 if not source.exists():
     raise FileNotFoundError(source)
 
