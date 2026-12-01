@@ -6,6 +6,8 @@ output = Path("public/models/me_blender_roundtrip.glb")
 if not source.exists():
     raise FileNotFoundError(source)
 
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.object.delete(use_global=False)
 bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
 print("IMPORTED_OBJECTS:", len(bpy.context.scene.objects))
 if not bpy.context.scene.objects:
